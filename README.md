@@ -40,7 +40,9 @@ the individual release page this is defined in this file [file](src/pages/[id].a
 
 # Development
 
-you need to have `pnpm` and Node.js 22.22 or newer.
+you need to have `pnpm` and Node.js. The Node.js version is in [.nvmrc](.nvmrc),
+run `nvm use` to switch to it. pnpm picks its version from `packageManager` in
+[package.json](package.json), upgrade it with `pnpm self-update`.
 `pnpm install` then `pnpm dev`
 
 then check if everything is fine with
