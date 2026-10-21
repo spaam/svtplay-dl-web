@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import { getCollection } from "astro:content";
+import { formatDate } from "../../lib/releases";
 const posts = (await getCollection("posts"))
     .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
     .reverse();
@@ -66,7 +67,7 @@ const description = `Download svtplay-dl ${release_version} for Linux, Windows, 
                                         datetime={post.data.date.toISOString()}
                                         class="mt-1 block text-sm text-gray-600 dark:text-gray-400"
                                     >
-                                        {post.data.date.toISOString().slice(0, 10)}
+                                        {formatDate(post.data.date)}
                                     </time>
                                 </header>
                                 <div
