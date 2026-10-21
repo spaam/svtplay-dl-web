@@ -13,7 +13,7 @@
         "fmt:check": "oxfmt --check"
     },
     "dependencies": {
-        "@astrojs/react": "^7.1.0",
+        "@astrojs/react": "^7.1.1",
         "@astrojs/rss": "^4.0.19",
         "@astrojs/sitemap": "^3.7.4",
         "@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -23,7 +23,7 @@
         "@tailwindcss/vite": "^4.3.3",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
-        "astro": "^7.4.1",
+        "astro": "^7.4.2",
         "astro-seo": "^1.2.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -37,5 +37,5 @@
     "engines": {
         "node": ">=22.22"
     },
-    "packageManager": "pnpm@10.33.2+sha512.a90faf6feeab71ad6c6e57f94e0fe1a12f5dcc22cd754db40ae9593eb6a3e0b6b12e3540218bb37ae083404b1f2ce6db2a4121e979829b4aff94b99f49da1cf8"
+    "packageManager": "pnpm@12.14.0"
 }
