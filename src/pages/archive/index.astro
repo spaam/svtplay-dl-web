@@ -2,13 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
-import { getCollection } from "astro:content";
-import { formatDate } from "../../lib/releases";
-const posts = (await getCollection("posts"))
-    .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
-    .reverse();
-
-import { release_version } from "../../config.js";
+import { formatDate, getLatestRelease, getPosts } from "../../lib/releases";
+const posts = await getPosts();
+const latest = await getLatestRelease();
+const release_version = latest.data.title;
 
 const pageTitle = "Download";
 const description = `Download svtplay-dl ${release_version} for Linux, Windows, macOS and BSD, plus every past release and changelog.`;
@@ -33,19 +30,27 @@ const description = `Download svtplay-dl ${release_version} for Linux, Windows, 
         There might be a better solution for you, than downloading a file from here.
         <div class="p-4">
             <ul class="list-disc">
-                <li>
-                    <a
-                        href={`https://svtplay-dl.se/download/${release_version}/svtplay-dl`}
-                        class="text-blue-700 underline hover:no-underline dark:text-blue-300">Latest (currently {release_version})</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href={`https://svtplay-dl.se/download/${release_version}/svtplay-dl-amd64.zip`}
-                        class="text-blue-700 underline hover:no-underline dark:text-blue-300"
-                        >Latest windows 64bit .exe (currently {release_version})</a
-                    >
-                </li>
+                {
+                    latest.data.binary && (
+                        <li>
+                            <a
+                                href={`/download/${latest.id}/svtplay-dl`}
+                                class="text-blue-700 underline hover:no-underline dark:text-blue-300">Latest (currently {release_version})</a
+                            >
+                        </li>
+                    )
+                }
+                {
+                    latest.data.windows_amd64 && (
+                        <li>
+                            <a
+                                href={`/download/${latest.id}/svtplay-dl-amd64.zip`}
+                                class="text-blue-700 underline hover:no-underline dark:text-blue-300"
+                                >Latest windows 64bit .exe (currently {release_version})</a
+                            >
+                        </li>
+                    )
+                }
             </ul>
 
             <a href="/download/snapshots/" class="text-blue-700 underline hover:no-underline dark:text-blue-300">Snapshots</a> created from each push.

@@ -1,7 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Button } from "../layouts/button.tsx";
-import { release_date, release_version } from "../config.js";
+import { formatDate, getLatestRelease } from "../lib/releases";
+const latest = await getLatestRelease();
 const pageTitle = "Download videos from SVT Play, TV4 Play and more";
 const description =
     "svtplay-dl is an open source command-line program written in python for downloading videos from different play services.";
@@ -22,7 +23,11 @@ const description =
             <div class="mt-4">
                 <Button href="/install" variant="outline" size="lg">Get Started</Button>
                 <Button href="/archive" variant="outline" size="lg">Download</Button>
-                <p class="mb-0 pt-2">Currently v{release_version} ({release_date})</p>
+                <p class="mb-0 pt-2">
+                    Currently{" "}
+                    <a href={`/${latest.id}`} class="link">v{latest.data.title}</a>{" "}
+                    ({formatDate(latest.data.date)})
+                </p>
             </div>
         </div>
         <div class="flex justify-center md:col-start-3 md:justify-end">
