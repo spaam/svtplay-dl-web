@@ -14,6 +14,7 @@ interface Props {
 }
 const { title, description, type = "website" } = Astro.props;
 const pagetitle = `svtplay-dl - ${title}`;
+const currentYear = new Date().getFullYear();
 ---
 
 <html lang="en">
@@ -142,7 +143,7 @@ const pagetitle = `svtplay-dl - ${title}`;
                             class="text-sm text-blue-700 underline hover:no-underline dark:text-blue-300">
                             MIT
                         </a>
-                        <br />© 2011-2025 Johan Andersson et al
+                        <br />© 2011-{currentYear} Johan Andersson et al
                     </div>
                 </div>
             </footer>
