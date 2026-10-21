@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [develop, master]
   pull_request:
 
 jobs:
@@ -27,12 +28,11 @@ jobs:
       - name: Run lint
         run: pnpm lint
 
-      - name: Run formatting
-        run: pnpm fmt
+      - name: Check formatting
+        run: pnpm fmt:check
 
-      - name: Check for formatting changes
-        run: |
-          git diff --exit-code || (echo "Formatting changes detected:" && git diff && exit 1)
+      - name: Build
+        run: pnpm build
 
   deploy:
     runs-on: ubuntu-latest
