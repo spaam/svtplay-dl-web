@@ -1,16 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getCollection, render } from "astro:content";
-import { formatDate } from "../lib/releases";
+import { render } from "astro:content";
+import { formatDate, getPosts } from "../lib/releases";
 
 export async function getStaticPaths() {
-    const posts = await getCollection("posts");
-    return posts.map((post) => ({
+    const posts = await getPosts();
+    return posts.map((post, i) => ({
         params: { id: post.id },
-        props: { post },
+        props: { post, newer: posts[i - 1], older: posts[i + 1] },
     }));
 }
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 
 const releaseDate = formatDate(post.data.date);
@@ -86,4 +86,24 @@ if (post.data.categories == "releases") {
             </div>
         </div>
     </div>
+    <nav aria-label="Release navigation" class="mt-8 flex justify-between gap-4 border-t border-gray-200 pt-4 text-lg dark:border-gray-700">
+        <div>
+            {
+                older && (
+                    <a href={`/${older.id}`} rel="prev" class="text-blue-700 underline hover:no-underline dark:text-blue-300">
+                        ← {older.data.title}
+                    </a>
+                )
+            }
+        </div>
+        <div>
+            {
+                newer && (
+                    <a href={`/${newer.id}`} rel="next" class="text-blue-700 underline hover:no-underline dark:text-blue-300">
+                        {newer.data.title} →
+                    </a>
+                )
+            }
+        </div>
+    </nav>
 </Layout>
