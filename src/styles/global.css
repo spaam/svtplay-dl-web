@@ -126,3 +126,9 @@
 .md-content ul li::marker {
     color: var(--tw-prose-bullets);
 }
+
+@layer components {
+    .link {
+        @apply text-blue-700 underline hover:no-underline dark:text-blue-300;
+    }
+}

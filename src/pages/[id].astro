@@ -76,7 +76,7 @@ if (post.data.categories == "releases") {
                 {
                     releases.map((release) => (
                         <>
-                            <a href={release.url} class="text-blue-700 underline hover:no-underline dark:text-blue-300">
+                            <a href={release.url} class="link">
                                 {release.text}
                             </a>
                             <br />
@@ -90,7 +90,7 @@ if (post.data.categories == "releases") {
         <div>
             {
                 older && (
-                    <a href={`/${older.id}`} rel="prev" class="text-blue-700 underline hover:no-underline dark:text-blue-300">
+                    <a href={`/${older.id}`} rel="prev" class="link">
                         ← {older.data.title}
                     </a>
                 )
@@ -99,7 +99,7 @@ if (post.data.categories == "releases") {
         <div>
             {
                 newer && (
-                    <a href={`/${newer.id}`} rel="next" class="text-blue-700 underline hover:no-underline dark:text-blue-300">
+                    <a href={`/${newer.id}`} rel="next" class="link">
                         {newer.data.title} →
                     </a>
                 )
