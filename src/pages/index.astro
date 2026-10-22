@@ -6,9 +6,30 @@ const latest = await getLatestRelease();
 const pageTitle = "Download videos from SVT Play, TV4 Play and more";
 const description =
     "svtplay-dl is an open source command-line program written in python for downloading videos from different play services.";
+
+const url = (path: string) => new URL(path, Astro.site).href;
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "svtplay-dl",
+    description,
+    url: url("/"),
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Linux, macOS, Windows, BSD",
+    softwareVersion: latest.data.title,
+    dateModified: formatDate(latest.data.date),
+    releaseNotes: url(`/${latest.id}/`),
+    downloadUrl: url("/archive/"),
+    installUrl: url("/install/"),
+    license: "https://github.com/spaam/svtplay-dl/blob/master/LICENSE",
+    isAccessibleForFree: true,
+    author: { "@type": "Person", name: "Johan Andersson" },
+    sameAs: ["https://github.com/spaam/svtplay-dl"],
+};
 ---
 
 <Layout title={pageTitle} description={description}>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <div class="grid mt-4">
         <h1 class="text-4xl">Home of svtplay-dl</h1>
         <hr class="mt-4 mb-4" />
