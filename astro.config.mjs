@@ -9,6 +9,9 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
     site: "https://svtplay-dl.se",
+    // Compression drops whitespace containing a newline between text and an
+    // inline element, which glues words together, e.g. "own<a>repo</a>".
+    compressHTML: false,
     vite: {
         plugins: [tailwindcss()],
     },
