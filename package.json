@@ -28,9 +28,11 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "tailwindcss": "^4.3.3",
+        "turndown": "^7.2.4",
         "typescript": "^7.0.2"
     },
     "devDependencies": {
+        "@types/turndown": "^5.0.6",
         "oxfmt": "^0.74.0",
         "oxlint": "^1.89.0"
     },

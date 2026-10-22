@@ -6,6 +6,8 @@ import react from "@astrojs/react";
 
 import sitemap from "@astrojs/sitemap";
 
+import llmsFull from "./src/integrations/llms-full.ts";
+
 // https://astro.build/config
 export default defineConfig({
     site: "https://svtplay-dl.se",
@@ -15,7 +17,7 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()],
     },
-    integrations: [react({ experimentalReactChildren: true }), sitemap()],
+    integrations: [react({ experimentalReactChildren: true }), sitemap(), llmsFull()],
     markdown: {
         shikiConfig: {
             theme: "dark-plus",
