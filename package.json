@@ -23,7 +23,7 @@
         "@tailwindcss/vite": "^4.3.3",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
-        "astro": "^7.4.2",
+        "astro": "^7.5.2",
         "astro-seo": "^1.2.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
